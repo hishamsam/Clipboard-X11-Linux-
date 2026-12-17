@@ -1,0 +1,8 @@
+# Konfigurasi lalai Sejarah Clipboard X11 (F7.3)
+db_path = "/var/lib/sejarah-clipboard-x11/clipboard.db"
+socket_path = "/run/sejarah-clipboard-x11/daemon.sock"
+retention_max_unpinned = 50
+cleanup_interval_secs = 300
+log_level = "INFO"
+systemd_unit = "sejarah-clipboard-x11.service"
+systemd_user_mode = false

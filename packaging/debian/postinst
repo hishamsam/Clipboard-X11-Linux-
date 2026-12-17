@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    mkdir -p /var/lib/sejarah-clipboard-x11 /run/sejarah-clipboard-x11
+    if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+        systemctl daemon-reload || true
+        systemctl enable sejarah-clipboard-x11.service || true
+    fi
+fi
+
+exit 0

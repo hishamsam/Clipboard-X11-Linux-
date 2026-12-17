@@ -1,0 +1,27 @@
+app-id: my.sejarah.ClipboardX11
+runtime: org.gnome.Platform
+runtime-version: '47'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: clipboard-ui
+finish-args:
+  - --socket=x11
+  - --filesystem=/run/sejarah-clipboard-x11:rw
+  - --filesystem=xdg-run/sejarah-clipboard-x11.sock:rw
+  - --env=SEJARAH_CLIPBOARD_CONFIG=/etc/sejarah-clipboard-x11/config.toml
+  # Tiada akses rangkaian untuk MVP (Bahagian 4.1 / Bahagian 10)
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/sejarah-clipboard-x11/cargo
+modules:
+  - name: sejarah-clipboard-ui
+    buildsystem: simple
+    build-commands:
+      - cargo build --release --offline -p clipboard-ui
+      - install -Dm755 target/release/clipboard-ui /app/bin/clipboard-ui
+      - install -Dm644 packaging/desktop/my.sejarah.ClipboardX11.desktop /app/share/applications/my.sejarah.ClipboardX11.desktop
+    sources:
+      - type: dir
+        path: ../..

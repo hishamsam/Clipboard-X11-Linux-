@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Sejarah Clipboard X11
+Comment=Pengurus sejarah clipboard setempat untuk desktop Linux X11
+Exec=/usr/bin/clipboard-ui
+Icon=edit-paste
+Terminal=false
+Categories=Utility;GTK;
+Keywords=clipboard;history;x11;paste;
+StartupNotify=true

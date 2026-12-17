@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/clipboard-core",
+    "crates/clipboard-daemon",
+    "crates/clipboard-ui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1.0"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+rusqlite = { version = "0.39", features = ["bundled", "chrono", "uuid"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"
+tokio = { version = "1.50", features = ["full"] }
+toml = "0.9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+uuid = { version = "1.16", features = ["v4", "serde"] }
+x11rb = { version = "0.13", features = ["xfixes", "allow-unsafe-code"] }
+gtk4 = { version = "0.10", features = ["v4_12"] }
+libc = "0.2"

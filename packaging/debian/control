@@ -1,0 +1,10 @@
+Package: sejarah-clipboard-x11
+Version: 0.1.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Sejarah Clipboard X11 Contributors <noreply@example.local>
+Depends: libc6, libgtk-4-1, systemd
+Description: Sejarah Clipboard X11 untuk Linux
+ Daemon sistem X11/XFixes, storan SQLite WAL + FTS5 yang dikongsi seluruh
+ mesin, serta antara muka desktop GTK4 untuk mengurus sejarah clipboard.

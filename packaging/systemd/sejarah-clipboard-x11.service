@@ -1,0 +1,20 @@
+[Unit]
+Description=Daemon Sejarah Clipboard X11 (Linux)
+After=graphical-session.target display-manager.service
+Wants=display-manager.service
+
+[Service]
+Type=simple
+Environment=SEJARAH_CLIPBOARD_CONFIG=/etc/sejarah-clipboard-x11/config.toml
+ExecStart=/usr/bin/clipboard-daemon --config /etc/sejarah-clipboard-x11/config.toml
+Restart=on-failure
+RestartSec=2
+RuntimeDirectory=sejarah-clipboard-x11
+RuntimeDirectoryMode=0755
+StateDirectory=sejarah-clipboard-x11
+StateDirectoryMode=0755
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
